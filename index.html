@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Редактор</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <div id="gate">
+    <form id="gateForm">
+      <h2>🔒 Вход</h2>
+      <p>Введите пароль, чтобы открыть PDF редактор.</p>
+      <input type="password" id="gatePass" autocomplete="off" placeholder="Пароль">
+      <button type="submit">Войти</button>
+      <div id="gateError" class="gate-error" hidden>Неверный пароль</div>
+    </form>
+  </div>
+
+  <header>
+    <h1>📝 PDF Редактор</h1>
+    <p class="hint">Рисуйте, стирайте правки, вставляйте и двигайте рисунки прямо в браузере. Файлы не отправляются на сервер.</p>
+  </header>
+
+  <div class="toolbar">
+    <button id="btnOpen">📂 Открыть PDF</button>
+    <button id="btnSave" disabled>💾 Сохранить PDF</button>
+    <button id="btnPencil" class="tool active">✏️ Карандаш</button>
+    <button id="btnEraser" class="tool">🧹 Ластик</button>
+    <button id="btnImage" disabled>🖼️ Вставить рисунок</button>
+    <button id="btnMove" class="tool">✋ Двигать рисунок</button>
+    <button id="btnSelect" class="tool">🔲 Выделить</button>
+    <button id="btnDelete" disabled>🗑️ Удалить выделенное</button>
+    <button id="btnUndo" disabled>↩️ Отменить</button>
+  </div>
+
+  <div class="toolbar second">
+    <button id="btnColor">🎨 Цвет</button>
+    <input type="color" id="colorInput" value="#ff0000" title="Цвет карандаша">
+    <label for="widthRange">Толщина:</label>
+    <input type="range" id="widthRange" min="1" max="30" value="3">
+    <span id="widthValue">3</span>
+
+    <span class="spacer"></span>
+
+    <button id="btnPrev" disabled>◀ Пред.</button>
+    <span id="pageLabel">Стр: 0/0</span>
+    <button id="btnNext" disabled>След. ▶</button>
+
+    <span class="spacer"></span>
+
+    <button id="btnZoomOut" disabled>🔍 −</button>
+    <span id="zoomLabel">Масштаб: 150%</span>
+    <button id="btnZoomIn" disabled>🔍 +</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <main id="viewer">
+    <div id="placeholder">
+      <p>Нажмите «📂 Открыть PDF» и выберите файл.</p>
+    </div>
+    <div id="pageWrap" hidden>
+      <canvas id="pageCanvas"></canvas>
+      <canvas id="overlayCanvas"></canvas>
+    </div>
+  </main>
+
+  <footer>
+    <span>Версия для Windows (Python):</span>
+    <a href="pdf.py" download="pdf.py">скачать pdf.py</a>
+    <span>·</span>
+    <a href="memory.md" download="memory.md">заметки и инструкция по сборке</a>
+  </footer>
+
+  <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+  <input type="file" id="imageInput" accept="image/png,image/jpeg" hidden>
+
+  <script src="auth.js"></script>
+</body>
+</html>
