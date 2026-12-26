@@ -31,6 +31,14 @@ pyinstaller --onefile --noconsole pdf.py
 ```
 Результат: `dist\pdf.exe`.
 
+## GitHub Pages (сайт с паролем)
+- Сайт: https://kreivin6-crypto.github.io/pdf-editor/ (репозиторий: https://github.com/kreivin6-crypto/pdf-editor, публичный, ветка `main`, корень репозитория).
+- Папка в проекте: `github-pages/` — копия `public/` + `memory.md` + `.nojekyll` + вход по паролю.
+- Пароль: `fifachka`. Хранится в `github-pages/auth.js` как SHA-256 хэш; в `github-pages/index.html` окно `#gate`, стили `#gate` в `style.css`. После входа в `localStorage` пишется ключ `pdfEditorGate`, скрипты pdf.js, pdf-lib и `app.js` подключаются динамически.
+- Это замок на странице: файлы сайта лежат в открытом репозитории, их можно скачать в обход окна. Настоящей защиты паролем у GitHub Pages (бесплатно) нет.
+- Обновление сайта: изменить файлы в `github-pages/`, затем `git add -A`, `git commit`, `git push origin main`. Нужен токен GitHub (classic, scope `repo`); в файлы его не записывать.
+- Токен, который давал пользователь в чате, после публикации лучше отозвать: github.com/settings/tokens.
+
 ## Обновление сайта
 - После правок в `public/` — заново развернуть сайт из панели Freebuff.
 
